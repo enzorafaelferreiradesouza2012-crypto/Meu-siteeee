@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domingo Modz | Loja</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--bg-canvas:#070910;--bg-glass:rgba(14,19,34,.74);--bg-glass-strong:rgba(9,13,24,.94);--bg-field:rgba(5,8,16,.78);--text-main:#f1f5f9;--text-muted:#94a3b8;--line-subtle:rgba(148,163,184,.13);--line-strong:rgba(56,189,248,.28);--cyan:#06b6d4;--violet:#8b5cf6;--lime:#84cc16;--gold:#f59e0b;--shadow:0 24px 60px -15px rgba(2,6,23,.88)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background-color:var(--bg-canvas);background-image:radial-gradient(circle at 14% 10%,rgba(6,182,212,.14),transparent 42%),radial-gradient(circle at 86% 18%,rgba(139,92,246,.15),transparent 45%);color:var(--text-main);line-height:1.55;min-height:100vh;overflow-x:hidden}
+
+/* TOPO COM LOGO ARRASTÁVEL */
+.top-shell{position:fixed;top:0;left:0;right:0;z-index:2000;background:var(--bg-glass-strong);backdrop-filter:blur(18px);border-bottom:1px solid var(--line-subtle)}
+.top-inner{max-width:1320px;margin:0 auto;height:70px;padding:0 4%;display:flex;align-items:center;justify-content:center;}
+.brand-logo{cursor:grab;user-select:none;font-size:1.5rem;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--violet),var(--lime));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:flex;align-items:center;gap:8px;transition:transform 0.1s}
+.brand-logo:active{cursor:grabbing;transform:scale(0.95)}
+
+/* BOTÃO SECRETO QUE APARECE QUANDO ARRASTA */
+#adminTrigger{position:fixed;top:0;left:50%;transform:translateX(-50%) translateY(-100%);background:var(--gold);color:#000;padding:10px 20px;border-radius:0 0 15px 15px;font-weight:900;cursor:pointer;transition:transform 0.3s;z-index:1999;box-shadow:0 5px 15px rgba(245,158,11,.4)}
+#adminTrigger.show{transform:translateX(-50%) translateY(0)}
+
+/* HERO */
+.workspace{max-width:1320px;margin:0 auto;padding:100px 4% 60px}
+.hero{padding:40px;border-radius:22px;background:var(--bg-glass);border:1px solid var(--line-subtle);margin-bottom:30px;text-align:center}
+.hero h1{font-size:2.5rem;margin-bottom:10px}
+.hero h1 span{background:linear-gradient(135deg,var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* PERFIL DO ADMIN NO SITE */
+.admin-profile-card{display:flex;align-items:center;gap:15px;background:linear-gradient(135deg,rgba(245,158,11,.1),rgba(217,119,6,.05));border:1px solid rgba(245,158,11,.3);padding:20px;border-radius:20px;margin-bottom:40px;cursor:pointer;transition:0.3s}
+.admin-profile-card:hover{transform:translateY(-3px);box-shadow:0 0 20px rgba(245,158,11,.2)}
+.admin-ava{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#d97706);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:#fff;border:3px solid #fbbf24;box-shadow:0 0 20px rgba(245,158,11,.5);background-size:cover;background-position:center}
+.admin-info h3{display:flex;align-items:center;gap:6px;font-size:1.2rem}
+.admin-info p{color:var(--text-muted);font-size:0.9rem}
+.v-badge.admin-gold{background:linear-gradient(135deg,#fbbf24,#f59e0b,#d97706);width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:0.6rem;position:relative;box-shadow:0 0 0 2px #fff}
+.v-badge.admin-gold::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from 0deg,#ff0000,#ffff00,#00ff00,#00ffff,#8800ff,#ff0000);animation:rainbowSpin 3s linear infinite;z-index:-1;filter:blur(2px)}
+@keyframes rainbowSpin{to{transform:rotate(360deg)}}
+
+/* PRODUTOS */
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.product-card{background:var(--bg-glass);border:1px solid var(--line-subtle);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.item-thumb{height:180px;background:var(--bg-field);display:flex;align-items:center;justify-content:center;position:relative}
+.item-img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.item-emoji{font-size:3.5rem}
+.item-content{padding:20px;display:flex;flex-direction:column;flex:1;gap:10px}
+.item-title{font-size:1.1rem;font-weight:800}
+.item-desc{font-size:0.85rem;color:var(--text-muted);flex:1}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.price-tag{font-size:1.2rem;font-weight:900;color:var(--lime)}
+.price-tag.free{color:var(--cyan)}
+.btn-buy{padding:10px 15px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#fff;text-decoration:none;font-weight:800;font-size:0.85rem;display:inline-flex;align-items:center;gap:6px}
+.btn-buy.disabled{background:var(--bg-field);color:var(--text-dim);cursor:not-allowed;border:1px solid var(--line-subtle)}
+
+/* MODAL PERFIL */
+.modal-back{position:fixed;inset:0;background:rgba(2,6,23,.9);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:5000;padding:20px}
+.modal-back.open{display:flex}
+.modal-box{background:var(--bg-glass-strong);border:1px solid var(--line-strong);border-radius:20px;padding:30px;width:100%;max-width:500px;text-align:center;position:relative;overflow:hidden}
+.modal-banner{position:absolute;top:0;left:0;right:0;height:100px;background:linear-gradient(120deg,#fbbf24,#f59e0b,#d97706);background-size:200% 200%;animation:shineMove 4s infinite}
+@keyframes shineMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.modal-ava{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#d97706);margin:40px auto 15px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:900;color:#fff;border:4px solid var(--bg-canvas);box-shadow:0 0 30px rgba(245,158,11,.8);position:relative;z-index:2;background-size:cover;background-position:center}
+.modal-box h2{font-size:1.5rem;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:5px}
+.btn-close{position:absolute;top:15px;right:15px;background:rgba(255,255,255,0.1);border:none;color:#fff;width:35px;height:35px;border-radius:50%;cursor:pointer;z-index:10}
+</style>
+</head>
+<body>
+
+<header class="top-shell">
+  <div class="top-inner">
+    <!-- LOGO QUE DEVE SER ARRASTADA PARA BAIXO -->
+    <div class="brand-logo" id="dragLogo">
+      <i class="fas fa-bolt"></i> Domingo Modz
+    </div>
+  </div>
+</header>
+
+<!-- BOTÃO SECRETO (Aparece ao arrastar a logo) -->
+<div id="adminTrigger" onclick="window.location.href='admin.html'">
+  <i class="fas fa-lock"></i> Acessar Painel
+</div>
+
+<main class="workspace">
+  <div class="hero">
+    <h1>Bem-vindo ao <span>Domingo Modz</span></h1>
+    <p>Confira os produtos exclusivos abaixo.</p>
+  </div>
+
+  <!-- CARD DO SEU PERFIL -->
+  <div class="admin-profile-card" onclick="openProfile()">
+    <div class="admin-ava" id="siteAdminAva">D</div>
+    <div class="admin-info">
+      <h3 id="siteAdminName">Domingo <span class="v-badge admin-gold"><i class="fas fa-check"></i></span></h3>
+      <p>Administrador • Clique para ver o perfil</p>
+    </div>
+  </div>
+
+  <!-- LISTA DE PRODUTOS -->
+  <div class="catalog-grid" id="catalogGrid"></div>
+</main>
+
+<!-- MODAL DO PERFIL -->
+<div class="modal-back" id="profileModal">
+  <div class="modal-box">
+    <button class="btn-close" onclick="closeProfile()"><i class="fas fa-times"></i></button>
+    <div class="modal-banner"></div>
+    <div class="modal-ava" id="modalAdminAva">D</div>
+    <h2 id="modalAdminName">Domingo <span class="v-badge admin-gold"><i class="fas fa-check"></i></span></h2>
+    <p style="color:var(--text-muted);margin-bottom:20px;">@domingo_oficial</p>
+    <a href="https://wa.me/5500000000000" target="_blank" class="btn-buy" style="width:100%;justify-content:center;background:var(--lime);color:#000;">
+      <i class="fab fa-whatsapp"></i> Enviar Mensagem no WhatsApp
+    </a>
+  </div>
+</div>
+
+<script>
+// 1. LÓGICA DE ARRASTAR A LOGO PARA BAIXO
+const logo = document.getElementById('dragLogo');
+const trigger = document.getElementById('adminTrigger');
+let isDragging = false;
+let startY = 0;
+
+// Suporte para Mouse e Toque (Mobile)
+logo.addEventListener('mousedown', (e) => { isDragging = true; startY = e.clientY; });
+logo.addEventListener('touchstart', (e) => { isDragging = true; startY = e.touches[0].clientY; }, {passive: true});
+
+window.addEventListener('mousemove', (e) => {
+  if(!isDragging) return;
+  const distance = e.clientY - startY;
+  if(distance > 50) { // Se arrastar mais de 50 pixels para baixo
+    trigger.classList.add('show');
+    isDragging = false;
+  }
+});
+
+window.addEventListener('touchmove', (e) => {
+  if(!isDragging) return;
+  const distance = e.touches[0].clientY - startY;
+  if(distance > 50) {
+    trigger.classList.add('show');
+    isDragging = false;
+  }
+}, {passive: true});
+
+window.addEventListener('mouseup', () => isDragging = false);
+window.addEventListener('touchend', () => isDragging = false);
+
+// Esconde o botão se clicar fora
+document.addEventListener('click', (e) => {
+  if(!logo.contains(e.target) && !trigger.contains(e.target)) {
+    trigger.classList.remove('show');
+  }
+});
+
+// 2. CARREGAR DADOS DO ADMIN (Salvos pelo painel admin.html)
+function loadAdminData() {
+  const adminName = localStorage.getItem('adminName') || 'Domingo';
+  const adminPhoto = localStorage.getItem('adminPhoto'); // Base64 da foto
+  
+  // Atualiza no card principal
+  document.getElementById('siteAdminName').innerHTML = `${adminName} <span class="v-badge admin-gold"><i class="fas fa-check"></i></span>`;
+  if(adminPhoto) {
+    document.getElementById('siteAdminAva').style.backgroundImage = `url(${adminPhoto})`;
+    document.getElementById('siteAdminAva').innerText = '';
+  } else {
+    document.getElementById('siteAdminAva').innerText = adminName.charAt(0).toUpperCase();
+  }
+
+  // Atualiza no modal
+  document.getElementById('modalAdminName').innerHTML = `${adminName} <span class="v-badge admin-gold"><i class="fas fa-check"></i></span>`;
+  if(adminPhoto) {
+    document.getElementById('modalAdminAva').style.backgroundImage = `url(${adminPhoto})`;
+    document.getElementById('modalAdminAva').innerText = '';
+  } else {
+    document.getElementById('modalAdminAva').innerText = adminName.charAt(0).toUpperCase();
+  }
+}
+
+// 3. CARREGAR PRODUTOS
+function loadProducts() {
+  const grid = document.getElementById('catalogGrid');
+  const savedProducts = JSON.parse(localStorage.getItem('siteProducts')) || [];
+  
+  // Produto inicial (Neymar) caso não tenha nada salvo
+  if(savedProducts.length === 0) {
+    savedProducts.push({
+      id: 1,
+      title: 'Pacote Neymar Edition',
+      desc: 'Pacote exclusivo do craque.',
+      price: '99,90',
+      isFree: false,
+      type: 'link',
+      content: 'https://exemplo.com',
+      image: 'neymar.jpg'
+    });
+  }
+
+  grid.innerHTML = savedProducts.map(p => `
+    <div class="product-card">
+      <div class="item-thumb">
+        ${p.image ? `<img src="${p.image}" class="item-img">` : `<span class="item-emoji">📦</span>`}
+      </div>
+      <div class="item-content">
+        <div class="item-title">${p.title}</div>
+        <div class="item-desc">${p.desc}</div>
+        <div class="price-row">
+          <div class="price-tag ${p.isFree ? 'free' : ''}">
+            ${p.isFree ? 'GRÁTIS' : 'R$ ' + p.price}
+          </div>
+          ${p.type === 'link' 
+            ? `<a href="${p.content}" target="_blank" class="btn-buy"><i class="fas fa-download"></i> Acessar</a>`
+            : `<a href="${p.content}" download class="btn-buy"><i class="fas fa-file-arrow-down"></i> Baixar</a>`
+          }
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openProfile() { document.getElementById('profileModal').classList.add('open'); }
+function closeProfile() { document.getElementById('profileModal').classList.remove('open'); }
+
+// Inicializa
+loadAdminData();
+loadProducts();
+</script>
+</body>
+</html>
